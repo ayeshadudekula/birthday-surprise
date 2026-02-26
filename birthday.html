@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Special Surprise 💖</title>
+
+<style>
+body{
+margin:0;
+font-family:'Segoe UI',sans-serif;
+text-align:center;
+overflow:hidden;
+}
+
+/* LOGIN PAGE */
+#loginPage{
+height:100vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+background:linear-gradient(135deg,#ff9a9e,#fad0c4);
+}
+
+input{
+padding:12px;
+margin:10px;
+width:260px;
+border:none;
+border-radius:5px;
+}
+
+button{
+padding:12px 25px;
+border:none;
+background:#ff4d6d;
+color:white;
+border-radius:5px;
+cursor:pointer;
+font-weight:bold;
+}
+
+/* LETTER PAGE */
+#letterPage{
+display:none;
+height:100vh;
+background:#fff0f5;
+padding:40px;
+}
+
+.letterBox{
+background:white;
+padding:30px;
+border-radius:10px;
+box-shadow:0 0 20px rgba(0,0,0,0.2);
+max-width:520px;
+margin:auto;
+margin-top:80px;
+line-height:1.6;
+}
+
+/* CELEBRATION PAGE */
+#celebrationPage{
+display:none;
+background:black;
+height:100vh;
+position:relative;
+overflow:hidden;
+color:white;
+}
+
+#fireworksCanvas{
+position:absolute;
+top:0;
+left:0;
+width:100%;
+height:100%;
+z-index:0;
+}
+
+/* Birthday Text */
+.birthdayText{
+position:absolute;
+top:20%;
+width:100%;
+font-size:28px;
+font-weight:bold;
+color:#ff4d6d;
+z-index:2;
+white-space:pre-line;
+}
+
+/* Cake */
+.cake{
+position:absolute;
+bottom:15%;
+left:50%;
+transform:translateX(-50%);
+z-index:2;
+}
+
+.layer{
+width:200px;
+height:60px;
+background:#ff99aa;
+border-radius:10px;
+margin:auto;
+position:relative;
+}
+
+.icing{
+width:220px;
+height:20px;
+background:white;
+border-radius:10px;
+position:relative;
+top:10px;
+left:-10px;
+}
+
+.candle{
+width:10px;
+height:40px;
+background:orange;
+position:absolute;
+top:-40px;
+left:50%;
+transform:translateX(-50%);
+border-radius:3px;
+}
+
+.flame{
+width:12px;
+height:18px;
+background:yellow;
+border-radius:50%;
+position:absolute;
+top:-20px;
+left:50%;
+transform:translateX(-50%);
+animation:flicker 0.5s infinite alternate;
+}
+
+@keyframes flicker{
+from{transform:translateX(-50%) scale(1);}
+to{transform:translateX(-50%) scale(1.2);}
+}
+
+/* Floating Hearts */
+.heart{
+position:absolute;
+color:#ff4d6d;
+font-size:20px;
+animation: floatUp linear infinite;
+z-index:1;
+}
+
+@keyframes floatUp{
+from{transform:translateY(100vh); opacity:1;}
+to{transform:translateY(-10vh); opacity:0;}
+}
+</style>
+</head>
+
+<body>
+
+<!-- LOGIN PAGE -->
+<div id="loginPage">
+<h2>Welcome 💖</h2>
+<p>Login To Unlock Your Birthday Surprise 🎁</p>
+<input type="email" placeholder="Enter your email"><br>
+<input type="password" id="password" placeholder="Enter your password"><br>
+<button onclick="checkLogin()">Login</button>
+</div>
+
+<!-- LETTER PAGE -->
+<div id="letterPage">
+<div class="letterBox">
+<h2>My Dear Bestfriend 💕</h2>
+<p>
+Happy Birthday to the most special person in my life 🥹❤️<br><br>
+From our beautiful inter days till now, our bond has only grown stronger.
+Those memories, laughter, secrets and silly fights are my most precious treasures.
+You are not just my bestfriend, you are my comfort, my happiness and my strength.
+<br><br>
+I am truly blessed to have you in my life. 
+May this day bring you endless joy and success.
+<br><br>
+With lots of love,<br>
+<b>D. Ayesha 💌</b>
+</p>
+<button onclick="showCelebration()">Celebrations Are Here 🎉</button>
+</div>
+</div>
+
+<!-- CELEBRATION PAGE -->
+<div id="celebrationPage">
+<canvas id="fireworksCanvas"></canvas>
+
+<div class="birthdayText">
+<span id="typeText"></span>
+</div>
+
+<div class="cake">
+<div class="icing"></div>
+<div class="layer">
+<div class="candle">
+<div class="flame"></div>
+</div>
+</div>
+</div>
+
+</div>
+
+<script>
+
+function checkLogin(){
+var password=document.getElementById("password").value;
+
+if(password==="13032006"){
+document.getElementById("loginPage").style.display="none";
+document.getElementById("letterPage").style.display="block";
+}
+else{
+alert("Wrong Password 💔 Hint: Your Birthday 😉");
+}
+}
+
+function showCelebration(){
+document.getElementById("letterPage").style.display="none";
+document.getElementById("celebrationPage").style.display="block";
+startFireworks();
+startHearts();
+typeWriterEffect();
+}
+
+/* TYPEWRITER EFFECT */
+function typeWriterEffect(){
+const text = "🎉 Happy Birthday My Dear Bestfriend Meghana !! 🎉\n\n✨ Keep shining and levelling up and cheers to another year dear !! ✨";
+let i = 0;
+let speed = 50;
+
+function typing(){
+if(i < text.length){
+if(text.charAt(i) === "\n"){
+document.getElementById("typeText").innerHTML += "<br><br>";
+}else{
+document.getElementById("typeText").innerHTML += text.charAt(i);
+}
+i++;
+setTimeout(typing, speed);
+}
+}
+typing();
+}
+
+/* FIREWORKS */
+function startFireworks(){
+const canvas=document.getElementById("fireworksCanvas");
+const ctx=canvas.getContext("2d");
+
+canvas.width=window.innerWidth;
+canvas.height=window.innerHeight;
+
+let particles=[];
+
+function createFirework(){
+let x=Math.random()*canvas.width;
+let y=Math.random()*canvas.height/2;
+
+for(let i=0;i<60;i++){
+particles.push({
+x:x,
+y:y,
+radius:2,
+color:"hsl("+Math.random()*360+",100%,50%)",
+speedX:(Math.random()-0.5)*6,
+speedY:(Math.random()-0.5)*6,
+life:100
+});
+}
+}
+
+function animate(){
+requestAnimationFrame(animate);
+ctx.fillStyle="rgba(0,0,0,0.2)";
+ctx.fillRect(0,0,canvas.width,canvas.height);
+
+for(let i=0;i<particles.length;i++){
+let p=particles[i];
+p.x+=p.speedX;
+p.y+=p.speedY;
+p.life--;
+
+ctx.beginPath();
+ctx.arc(p.x,p.y,p.radius,0,Math.PI*2);
+ctx.fillStyle=p.color;
+ctx.fill();
+
+if(p.life<=0){
+particles.splice(i,1);
+i--;
+}
+}
+}
+
+setInterval(createFirework,800);
+animate();
+}
+
+/* HEARTS */
+function startHearts(){
+for(let i=0;i<40;i++){
+let heart=document.createElement("div");
+heart.className="heart";
+heart.innerHTML="❤️";
+heart.style.left=Math.random()*100+"%";
+heart.style.fontSize=(Math.random()*20+15)+"px";
+heart.style.animationDuration=(Math.random()*5+3)+"s";
+document.getElementById("celebrationPage").appendChild(heart);
+}
+}
+
+</script>
+
+</body>
+</html>
+code 2
